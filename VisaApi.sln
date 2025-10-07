@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisaApi", "VisaApi\VisaApi.csproj", "{91AF74E9-56D3-4074-A19B-47522A39D469}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VisaClient", "VisaClient\VisaClient.csproj", "{4EFE51DA-F7FF-4FA6-B280-BBFD66C05C39}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{91AF74E9-56D3-4074-A19B-47522A39D469}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91AF74E9-56D3-4074-A19B-47522A39D469}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91AF74E9-56D3-4074-A19B-47522A39D469}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91AF74E9-56D3-4074-A19B-47522A39D469}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4EFE51DA-F7FF-4FA6-B280-BBFD66C05C39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EFE51DA-F7FF-4FA6-B280-BBFD66C05C39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EFE51DA-F7FF-4FA6-B280-BBFD66C05C39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EFE51DA-F7FF-4FA6-B280-BBFD66C05C39}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {602D9084-0B4D-42DC-986F-DC6ED10B10A4}
+	EndGlobalSection
+EndGlobal

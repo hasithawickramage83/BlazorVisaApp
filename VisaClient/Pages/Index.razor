@@ -1,0 +1,83 @@
+﻿@page "/"
+@using System.Net.Http.Json
+@inject HttpClient Http  
+<h3>Add Visa Rule</h3>
+
+<!-- Form Container -->
+<div class="p-3 border rounded" style="max-width:400px;">
+    <EditForm Model="@visaRule" OnValidSubmit="@HandleValidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <!-- Country Input -->
+        <div class="mb-3">
+            <label class="form-label">Country</label>
+            <InputText class="form-control" @bind-Value="visaRule.Country" placeholder="Enter country" />
+        </div>
+
+        <!-- Page URL Input -->
+        <div class="mb-3">
+            <label class="form-label">Page URL</label>
+            <InputText class="form-control" @bind-Value="visaRule.PageUrl" placeholder="Enter page URL" />
+        </div>
+
+        <!-- Visa Type Dropdown -->
+        <div class="mb-3">
+            <label class="form-label">Visa Type</label>
+            <InputSelect class="form-select" @bind-Value="visaRule.VisaType">
+                <option value="">-- Select --</option>
+                <option value="Tourist">Tourist</option>
+                <option value="Work">Work</option>
+                <option value="Student">Student</option>
+            </InputSelect>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </EditForm>
+
+    <!-- Success/Error Message -->
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="alert alert-success mt-3">@message</div>
+    }
+</div>
+
+@code {
+    // Model for the form
+    private VisaRule visaRule = new();
+    private string? message;
+
+    // This method is called when form is submitted
+    private async Task HandleValidSubmit()
+    {
+        try
+        {
+            // Send POST request to API
+            var response = await Http.PostAsJsonAsync("https://localhost:5001/api/visa", visaRule);
+
+            if (response.IsSuccessStatusCode)
+            {
+                message = "Record added successfully!";
+                visaRule = new VisaRule(); // Reset form
+            }
+            else
+            {
+                message = "Error adding record!";
+            }
+        }
+        catch (Exception ex)
+        {
+            message = $"Error: {ex.Message}";
+        }
+    }
+
+    // Form model class
+    public class VisaRule
+    {
+        public int Id { get; set; }
+        public string Country { get; set; } = string.Empty;
+        public string PageUrl { get; set; } = string.Empty;
+        public string VisaType { get; set; } = string.Empty;
+    }
+}

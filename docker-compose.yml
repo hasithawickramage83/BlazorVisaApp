@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres
+    container_name: pgdocker
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass@123
+      POSTGRES_DB: VisaDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  visaapi:
+    build: ./VisaApi
+    container_name: visaapi
+    ports:
+      - "5001:8080"
+    depends_on:
+      - postgres
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=VisaDb;Username=postgres;Password=pass@123
+
+volumes:
+  pgdata:
